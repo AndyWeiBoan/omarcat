@@ -42,7 +42,7 @@ Column {
 
     ChoiceRow {
       label: "Runner"
-      options: [{ value: "cat", label: "Cat" }, { value: "catalpha", label: "Cat α" },
+      options: [{ value: "runcat", label: "RunCat" }, { value: "cat", label: "Cat" }, { value: "catalpha", label: "Cat α" },
                 { value: "dog", label: "Dog" },
                 { value: "dancer", label: "Dancer" },
                 { value: "sway", label: "Sway" }]

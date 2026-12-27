@@ -38,7 +38,7 @@
       "historySeconds": 240,
       "publicIp": false,
       "showProcesses": true,
-      "runner": "cat"
+      "runner": "runcat"
     },
     "schema": [
       {
@@ -47,13 +47,14 @@
         "label": "Runner",
         "description": "Which animal runs in the bar.",
         "options": [
+          "runcat",
           "cat",
           "catalpha",
           "dog",
           "dancer",
           "sway"
         ],
-        "defaultValue": "cat"
+        "defaultValue": "runcat"
       },
       {
         "key": "temperatureUnit",

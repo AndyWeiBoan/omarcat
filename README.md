@@ -179,3 +179,6 @@ Menus labels its menubar items, unless you prefer glyphs.
 ## License
 
 MIT
+
+The `runcat` frames in `ui/frames/` are GPL-3.0, from gnome-runcat; see
+`ui/frames/NOTICE.md`.

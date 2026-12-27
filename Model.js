@@ -88,7 +88,15 @@ var PANEL_TABS = ["overview", "cpu", "memory", "disks", "network"]
 // fall back to "style" when empty.
 // Sprite sets shipped with the plugin. Each is 4 fatness levels x 5 gait
 // frames in ui/frames/, generated from a spec by tools/make-runner.py.
-var RUNNERS = ["cat", "catalpha", "dog", "dancer", "sway"]
+var RUNNERS = ["runcat", "cat", "catalpha", "dog", "dancer", "sway"]
+
+// Runners drawn as smooth outlines rather than on a pixel grid: any size is
+// sharp, there is one build instead of four, and there is a sleeping pose.
+// Frames are ui/frames/<runner>_<1-5>.svg and <runner>_sleep.svg.
+var OUTLINE_RUNNERS = ["runcat"]
+var OUTLINE_ASPECT = 384 / 240
+
+function isOutline(name) { return OUTLINE_RUNNERS.indexOf(name) !== -1 }
 
 // Scale each runner so its DRAWN CONTENT is exactly one bar icon tall.
 //
@@ -104,7 +112,7 @@ var RUNNERS = ["cat", "catalpha", "dog", "dancer", "sway"]
 // cat spans the whole box, the dancer about a third of it -- and inflating the
 // height was compensating for that in the wrong dimension, which just made the
 // figures taller than every other icon in the bar.
-var RUNNER_SCALE = { cat: 1.10, catalpha: 0.65, dog: 1.06, dancer: 1.06, sway: 1.07 }
+var RUNNER_SCALE = { runcat: 0.54, cat: 1.10, catalpha: 0.65, dog: 1.06, dancer: 1.06, sway: 1.07 }
 
 function runnerScale(name) {
   var v = RUNNER_SCALE[name]
@@ -112,7 +120,7 @@ function runnerScale(name) {
 }
 
 var SETTINGS = {
-  runner: "cat",
+  runner: "runcat",
   // What the panel shows. Everything that used to configure bar readouts is
   // gone: the cat is this plugin's bar presence, so there is nothing to lay
   // out, style or label there.

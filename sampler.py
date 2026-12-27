@@ -53,6 +53,24 @@ PROC_FILE_LIMIT = 64 * 1024
 TOOL_DIRS = ("/usr/bin", "/bin")
 
 
+def built_for_this_machine(path: str) -> bool:
+    """Whether an ELF file's architecture is this machine's.
+
+    Asked rather than left to execv: with qemu-user registered in binfmt_misc
+    a foreign binary does start, and only then fails for want of its loader,
+    when it is too late to fall back.
+    """
+    machines = {"x86_64": 0x3E, "aarch64": 0xB7}
+    try:
+        with open(path, "rb") as binary:
+            header = binary.read(20)
+    except OSError:
+        return False
+    if header[:4] != b"\x7fELF" or len(header) < 20:
+        return False
+    return int.from_bytes(header[18:20], "little") == machines.get(os.uname().machine)
+
+
 def exec_compiled_sampler(args: list[str]) -> None:
     """Replace this process with a compatible bundled or locally built sampler."""
     root = os.path.dirname(os.path.realpath(__file__))
@@ -62,6 +80,8 @@ def exec_compiled_sampler(args: list[str]) -> None:
     )
     for candidate in candidates:
         if not os.path.isfile(candidate) or not os.access(candidate, os.X_OK):
+            continue
+        if not built_for_this_machine(candidate):
             continue
         try:
             os.execv(candidate, [candidate, *args])
